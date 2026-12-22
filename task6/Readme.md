@@ -40,42 +40,14 @@ task6/
 │   ├── saving.png
 │   └── result.png
 └── README.md
-How It Works (Threading Flow)
+```
+
+---
+
+## How It Works (Threading Flow)
+
+```text
 User clicks button (Add / Update / Delete / Refresh)
    │
    ▼
 [UI Thread / EDT] Disables buttons & updates status label ("Saving...")
-   │
-   ▼
-[Background Thread] Executes JDBC DAO query with transaction (+ optional 1.2s delay)
-   │
-   ▼
-[SwingUtilities.invokeLater] Refreshes JTable, re-enables buttons & updates status
-Database Setup
-
-Run the following SQL script in MySQL / MariaDB (e.g., via XAMPP Shell or phpMyAdmin):
-
-USE MyFlix;
-
-CREATE TABLE IF NOT EXISTS watchlist (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(100) NOT NULL,
-    genre VARCHAR(50) NOT NULL,
-    status VARCHAR(20) NOT NULL
-);
-
-INSERT INTO watchlist (title, genre, status) VALUES
-('Inception', 'Sci-Fi', 'Watched'),
-('Interstellar', 'Sci-Fi', 'Watching'),
-('Parasite', 'Thriller', 'Plan to Watch');
-How to Compile & Run
-Make sure MySQL is running in XAMPP.
-Open a terminal inside the task6/ folder and run:
-javac -cp "lib\mysql-connector-j-26.10.0.jar" -d "out" src\model\*.java src\dao\*.java src\gui\*.java
-java -cp "out;lib\mysql-connector-j-26.10.0.jar" gui.MyFlixGUI
-
-(Tip: Keep the Simulate DB delay (1.2s) checkbox enabled to easily observe the background thread and disabled button state.)
-
-Screenshots
-1. Saving State (DB-Save thread running, buttons disabled)
-2. CRUD Result (Data loaded into JTable)
