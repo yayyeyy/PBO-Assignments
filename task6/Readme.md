@@ -54,6 +54,7 @@ User clicks button (Add / Update / Delete / Refresh)
 Database Setup
 
 Run the following SQL script in MySQL / MariaDB (e.g., via XAMPP Shell or phpMyAdmin):
+
 USE MyFlix;
 
 CREATE TABLE IF NOT EXISTS watchlist (
