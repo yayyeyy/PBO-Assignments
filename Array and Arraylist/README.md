@@ -44,3 +44,17 @@ java BankDemo
 
 ## Expected Output
 
+```text
+Welcome to Bank ABC
+Saldo rekening 1 : Rp 100000
+Saldo rekening 2 : Rp 200000
+Saldo rekening 3 : Rp 300000
+
+After deposit Rp 50000
+Saldo rekening 1 : Rp 150000
+
+After withdraw Rp 25000
+Saldo rekening 2 : Rp 175000
+
+Total transaksi : 2
+```
