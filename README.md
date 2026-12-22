@@ -15,7 +15,7 @@ A curated collection of Java projects built by **Yara Dzakiyatul Fitriyah** (`ya
 | **1** | [Array and Arraylist](./Array%20and%20Arraylist) | Bank Account Simulation | `Array`, `ArrayList`, Encapsulation, Static Members |
 | **2** | [Inheritance and Polymorphism](./Inheritance%20and%20Polymorphism) | Geometry Hierarchy | Multilevel Inheritance, `super`, Overriding, Polymorphism |
 | **3** | [GUI](./GUI) | Song Selector App | Java Swing, `BorderLayout`, `GridLayout`, `ActionListener` |
-| **4** | [task6](./task6) | MyFlix Watchlist Manager | Java Threads, JDBC (MySQL), DAO Pattern, Transactions |
+| **4** | [Thread and Database](./Thread%20and%20Database) | MyFlix Watchlist Manager | Java Threads, JDBC (MySQL), DAO Pattern, Transactions |
 
 ---
 
@@ -36,7 +36,7 @@ An interactive desktop application (**Song Selector App**) built with **Java Swi
 - Structured with top-level (`JFrame`) and intermediate (`JPanel`) containers arranged via `BorderLayout` and `GridLayout`.
 - Powered by atomic Swing components and event handling through `ActionListener`.
 
-### 4. [Task 6 · MyFlix Watchlist Manager](./task6)
+### 4. [Thread and Database · MyFlix Watchlist Manager](./Thread%20and%20Database)
 A full CRUD desktop application that keeps the **Java Swing GUI** responsive by executing **MySQL/MariaDB** database queries on background threads.
 - Separates concerns with the **DAO Pattern** (`model`, `dao`, `gui`) and secures queries using `PreparedStatement`.
 - Implements explicit **transaction management** (`commit` / `rollback`) and safe UI updates via `SwingUtilities.invokeLater`.
@@ -50,7 +50,7 @@ PBO-Assignments/
 ├── Array and Arraylist/
 ├── Inheritance and Polymorphism/
 ├── GUI/
-├── task6/
+├── Thread and Database/
 └── README.md
 ```
 
