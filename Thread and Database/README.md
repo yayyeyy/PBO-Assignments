@@ -1,4 +1,4 @@
-# MyFlix Watchlist Manager · Task 6 (Thread + JDBC DAO)
+# MyFlix Watchlist Manager · Thread and Database (JDBC DAO)
 
 ![Java](https://img.shields.io/badge/Java-Swing%20GUI-orange?logo=openjdk)
 ![Database](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-blue?logo=mysql)
@@ -25,7 +25,7 @@ A desktop CRUD application built for the **Object-Oriented Programming (PBO)** c
 ## Project Structure
 
 ```text
-task6/
+Thread and Database/
 ├── lib/
 │   └── mysql-connector-j-26.10.0.jar
 ├── src/
@@ -86,7 +86,7 @@ INSERT INTO watchlist (title, genre, status) VALUES
 ## How to Compile & Run
 
 1. Make sure **MySQL** is running in XAMPP.
-2. Open a terminal inside the `task6/` folder and run:
+2. Open a terminal inside the `Thread and Database/` folder and run:
 
 ```powershell
 javac -cp "lib\mysql-connector-j-26.10.0.jar" -d "out" src\model\*.java src\dao\*.java src\gui\*.java
