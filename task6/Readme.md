@@ -1,8 +1,29 @@
-# Task 6 · MyFlix Watchlist Manager (Thread + JDBC DAO)
+# MyFlix Watchlist Manager · Task 6 (Thread + JDBC DAO)
 
-A case study demonstrating the integration of **Java Threads**, **JDBC (MySQL)**, the **DAO Pattern with Transactions**, and a **Java Swing GUI** using the `MyFlix` database (`watchlist` table).
+![Java](https://img.shields.io/badge/Java-Swing%20GUI-orange?logo=openjdk)
+![Database](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-blue?logo=mysql)
+![Pattern](https://img.shields.io/badge/Architecture-DAO%20%2B%20Transactions-success)
+
+A desktop CRUD application built for the **Object-Oriented Programming (PBO)** course. It demonstrates how to keep a **Java Swing GUI** responsive by running **JDBC (MySQL/MariaDB)** database operations on background threads using the **DAO Pattern** and **Transaction Management**.
+
+---
+
+## Key Features
+
+| Feature | Implementation |
+| :--- | :--- |
+| **Database Connectivity** | MySQL/MariaDB via `mysql-connector-j-26.10.0.jar` |
+| **DAO Pattern** | Clean separation across `model`, `dao`, and `gui` packages |
+| **CRUD Operations** | Create, Read, Update, and Delete records in the `watchlist` table |
+| **Security** | Uses `PreparedStatement` to prevent SQL Injection and `ResultSet` for mapping |
+| **Transactions** | Explicit `setAutoCommit(false)`, `commit()`, and `rollback()` on write queries |
+| **Multithreading** | Background `Thread` (`DB-Load-*`, `DB-Save-*`, `DB-Update-*`, `DB-Delete-*`) + `SwingUtilities.invokeLater` |
+| **Responsive UI** | Disables buttons and displays real-time status (`Saving...`, `Updating...`, `Deleting...`, `Loading...`) |
+
+---
 
 ## Project Structure
+
 ```text
 task6/
 ├── lib/
@@ -15,19 +36,24 @@ task6/
 │   │   └── WatchlistDAO.java
 │   └── gui/
 │       └── MyFlixGUI.java
-├── screenshot/
+├── screenshoot/
 │   ├── saving.png
 │   └── result.png
 └── README.md
-Key Concepts & Features
-Database Connection: Connects to MySQL/MariaDB using mysql-connector-j-26.10.0.jar, added under Referenced Libraries in VS Code.
-DAO Pattern: Separates data modeling (model/WatchlistItem), database access (dao/DBUtil and dao/WatchlistDAO), and UI logic (gui/MyFlixGUI).
-CRUD Operations: Supports Create, Read, Update, and Delete on the watchlist table.
-PreparedStatement & ResultSet: Uses PreparedStatement to prevent SQL injection and safely maps query results from ResultSet.
-Transaction Management: Uses setAutoCommit(false), commit(), and rollback() for INSERT, UPDATE, and DELETE operations.
-Thread + Swing EDT Pattern: Executes database operations on background threads (DB-Load-*, DB-Save-*, DB-Update-*, DB-Delete-*), then updates the UI safely on the Event Dispatch Thread via SwingUtilities.invokeLater.
-Responsive UI State: Disables action buttons and displays status labels ("Saving...", "Updating...", "Deleting...", "Loading...") while tasks are running. Includes a Simulate DB delay (1.2s) checkbox to make status transitions easy to observe.
+How It Works (Threading Flow)
+User clicks button (Add / Update / Delete / Refresh)
+   │
+   ▼
+[UI Thread / EDT] Disables buttons & updates status label ("Saving...")
+   │
+   ▼
+[Background Thread] Executes JDBC DAO query with transaction (+ optional 1.2s delay)
+   │
+   ▼
+[SwingUtilities.invokeLater] Refreshes JTable, re-enables buttons & updates status
 Database Setup
+
+Run the following SQL script in MySQL / MariaDB (e.g., via XAMPP Shell or phpMyAdmin):
 USE MyFlix;
 
 CREATE TABLE IF NOT EXISTS watchlist (
@@ -42,14 +68,13 @@ INSERT INTO watchlist (title, genre, status) VALUES
 ('Interstellar', 'Sci-Fi', 'Watching'),
 ('Parasite', 'Thriller', 'Plan to Watch');
 How to Compile & Run
-
-Make sure the MySQL service is running, then run the following commands from the project folder:
-
+Make sure MySQL is running in XAMPP.
+Open a terminal inside the task6/ folder and run:
 javac -cp "lib\mysql-connector-j-26.10.0.jar" -d "out" src\model\*.java src\dao\*.java src\gui\*.java
 java -cp "out;lib\mysql-connector-j-26.10.0.jar" gui.MyFlixGUI
-## Screenshots
-### Saving Data (`Saving...` state)
-![Saving State](screenshot/saving.png)
 
-### CRUD Result
-![CRUD Result](screenshot/result.png)
+(Tip: Keep the Simulate DB delay (1.2s) checkbox enabled to easily observe the background thread and disabled button state.)
+
+Screenshots
+1. Saving State (DB-Save thread running, buttons disabled)
+2. CRUD Result (Data loaded into JTable)
