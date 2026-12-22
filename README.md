@@ -1,34 +1,66 @@
-# Yayy's Object-Oriented Programming Assignments
+# Object-Oriented Programming (PBO) Assignments
 
-## Assignments
+![Java](https://img.shields.io/badge/Java-Core%20%26%20Swing-orange?logo=openjdk)
+![Database](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-blue?logo=mysql)
+![Course](https://img.shields.io/badge/University%20of%20Mataram-Semester%203-success)
 
-### 1. Array and ArrayList
-This assignment contains Java programs related to arrays and ArrayLists.
+A curated collection of Java projects built by **Yara Dzakiyatul Fitriyah** (`yayyeyy`) for the **Object-Oriented Programming (PBO)** course. This repository tracks my progression from core OOP fundamentals and desktop GUI design to multithreaded database applications using JDBC.
 
-**Concepts:**
-- **Array:** Stores multiple values of the same data type in a fixed-size collection.
-- **ArrayList:** Stores multiple elements and allows the collection to grow or shrink dynamically.
+---
 
-### 2. Inheritance and Polymorphism
-This assignment contains Java programs that demonstrate inheritance and polymorphism using object-oriented programming concepts.
+## Assignments Overview
 
-**Concepts:**
-- **Encapsulation:** Protects data within a class using access modifiers, such as `private`, and provides controlled access through methods.
-- **Inheritance:** Allows a class to inherit attributes and methods from another class. In this assignment, `Square`, `Circle`, and `Cylinder` inherit from the `Shape` class.
-- **Polymorphism:** Allows the same method to behave differently depending on the object that uses it. Different shape classes can provide their own implementations of inherited methods.
+| # | Project / Folder | Topic | Key Concepts |
+| :-: | :--- | :--- | :--- |
+| **1** | [Array and Arraylist](./Array%20and%20Arraylist) | Bank Account Simulation | `Array`, `ArrayList`, Encapsulation, Static Members |
+| **2** | [Inheritance and Polymorphism](./Inheritance%20and%20Polymorphism) | Geometry Hierarchy | Multilevel Inheritance, `super`, Overriding, Polymorphism |
+| **3** | [GUI](./GUI) | Song Selector App | Java Swing, `BorderLayout`, `GridLayout`, `ActionListener` |
+| **4** | [task6](./task6) | MyFlix Watchlist Manager | Java Threads, JDBC (MySQL), DAO Pattern, Transactions |
 
-### 3. GUI Assignment
+---
 
-This assignment contains a simple Java Swing application called Song Selection App. It allows users to select an artist from a dropdown menu, enter a song title, and display their selected song.
+## What's Inside
 
-**Concepts:**
-- **Top-Level Container:** Uses JFrame as the main application window.
+### 1. [Array and ArrayList](./Array%20and%20Arraylist)
+A console-based banking simulation managing multiple accounts and tracking total transactions across instances.
+- Uses fixed-size **Arrays** for initial balances and dynamic **ArrayLists** to store `Bank` objects.
+- Applies **encapsulation** (`private`) and **static variables** to maintain shared transaction counts.
 
-- **Intermediate Container:** Uses JPanel to organize and group GUI components.
+### 2. [Inheritance and Polymorphism](./Inheritance%20and%20Polymorphism)
+A geometry class hierarchy (`Shape`, `Square`, `Circle`, and `Cylinder`) modeling real-world parent-child relationships.
+- Demonstrates **single and multilevel inheritance** (`extends`) alongside constructor chaining (`super`).
+- Implements **method overriding** and **runtime polymorphism** to compute and display shape area or volume dynamically.
 
-- **Atomic Components:** Uses JLabel, JComboBox, JTextField, and JButton to create the user interface.
+### 3. [GUI Assignment](./GUI)
+An interactive desktop application (**Song Selector App**) built with **Java Swing** that lets users pick an artist, enter a song title, and display the result with basic input validation.
+- Structured with top-level (`JFrame`) and intermediate (`JPanel`) containers arranged via `BorderLayout` and `GridLayout`.
+- Powered by atomic Swing components and event handling through `ActionListener`.
 
-- **Layout Managers:** Uses BorderLayout and GridLayout to arrange components within the application.
+### 4. [Task 6 · MyFlix Watchlist Manager](./task6)
+A full CRUD desktop application that keeps the **Java Swing GUI** responsive by executing **MySQL/MariaDB** database queries on background threads.
+- Separates concerns with the **DAO Pattern** (`model`, `dao`, `gui`) and secures queries using `PreparedStatement`.
+- Implements explicit **transaction management** (`commit` / `rollback`) and safe UI updates via `SwingUtilities.invokeLater`.
 
-- **Event Listener:** Uses ActionListener and the actionPerformed() method to handle button clicks and display the selected artist and song title.
-<img width="366" height="161" alt="image" src="https://github.com/user-attachments/assets/a5b9badd-63c5-49d9-803e-0c1fd8ff557c" />
+---
+
+## Repository Structure
+
+```text
+PBO-Assignments/
+├── Array and Arraylist/
+├── Inheritance and Polymorphism/
+├── GUI/
+├── task6/
+└── README.md
+```
+
+---
+
+## Getting Started
+
+To explore or run any project, navigate into its respective folder and follow the instructions inside its own `README.md`.
+
+```powershell
+git clone [https://github.com/yayyeyy/PBO-Assignments.git](https://github.com/yayyeyy/PBO-Assignments.git)
+cd PBO-Assignments
+```
